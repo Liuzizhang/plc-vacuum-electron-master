@@ -1,0 +1,31 @@
+#通讯协议
+#com meaning:[position,value]
+#00:CMD(CCMD)    01:PARM0(CMD-STA)    02:PARM1(CMD-ERRC0)   03:PARM2(CMD-ERRC1)   04~17:USER-DEFINE
+# CCMD
+0x9E: 查询设备配置信息
+0x9F: 握手
+0xA0: 读取输入
+0xA1: 读取输出
+0xA2: 设置输出
+0xA3: 读取开关
+0xA4: 设置开关输出
+0xA5: 设置自动上报
+
+# ResultCode
+0x7C:  未知指令
+0x7D:  未知选项
+0x7E:  指令执行成功
+0x7F:  指令执行失败
+0xFE:  读取成功
+0x80:  输入模块未供电
+0x81:  起始值越界，不能超过0D
+0x82:  读取长度过长
+0x85:  长度参数为0
+0x86:  未知状态代码
+
+# 查询设备配置信息状态Param1
+0x00: STATUS_ONLINE
+0x01: STATUS_STANDBY
+0x02: STATUS_POWEROFF
+0x03: STATUS_工作
+0x04: STATUS_TRANSMITTING
